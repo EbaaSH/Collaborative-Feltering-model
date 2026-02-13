@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  python-ml:
+    build: .
+    container_name: python-ml-dev
+    volumes:
+      - .:/workspace
+      - python-packages:/usr/local/lib/python3.11/site-packages
+    ports:
+      - "8888:8888"  # Jupyter
+      - "6006:6006"  # TensorBoard
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+    stdin_open: true
+    tty: true
+    command: sleep infinity
+
+volumes:
+  python-packages:
